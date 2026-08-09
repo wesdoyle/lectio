@@ -292,9 +292,604 @@ local function zellij(mode)
 	return table.concat(lines, "\n")
 end
 
+-- ————— jetbrains (.icls editor color scheme) —————
+-- EffectType ordinals as the IDE serializes them.
+local UNDERSCORE, WAVE, STRIKEOUT = 0, 1, 4
+-- FONT_TYPE: 1 bold, 2 italic, 3 bold italic.
+local BOLD, ITALIC = 1, 2
+
+local function jetbrains(mode)
+	local p = palette[mode]
+	local dark = mode == "dark"
+	local sel = blend(p.cloud, p.bg0, dark and 0.30 or 0.25)
+	local a = dark and 0.18 or 0.12
+	local function h(c) -- .icls hex values carry no leading '#'
+		return c:sub(2)
+	end
+
+	local colors = {
+		{ "CARET_COLOR", p.fg0 },
+		{ "CARET_ROW_COLOR", p.bg1 },
+		{ "SELECTION_BACKGROUND", sel },
+		{ "SELECTION_FOREGROUND", p.fg0 },
+		{ "GUTTER_BACKGROUND", p.bg0 },
+		{ "LINE_NUMBERS_COLOR", p.fg2 },
+		{ "LINE_NUMBER_ON_CARET_ROW_COLOR", p.sun },
+		{ "INDENT_GUIDE", blend(p.fg2, p.bg0, 0.4) },
+		{ "SELECTED_INDENT_GUIDE", p.fg2 },
+		{ "WHITESPACES", blend(p.fg2, p.bg0, 0.6) },
+		{ "RIGHT_MARGIN_COLOR", p.bg3 },
+		{ "METHOD_SEPARATORS_COLOR", p.bg3 },
+		{ "TEARLINE_COLOR", p.bg3 },
+		{ "SELECTED_TEARLINE_COLOR", p.fg2 },
+		{ "CONSOLE_BACKGROUND_KEY", p.bg0 },
+		{ "DOCUMENTATION_COLOR", p.bg1 },
+		{ "NOTIFICATION_BACKGROUND", p.bg1 },
+		{ "ANNOTATIONS_COLOR", p.comment },
+		{ "ADDED_LINES_COLOR", blend(p.field, p.bg0, 0.45) },
+		{ "MODIFIED_LINES_COLOR", blend(p.sky, p.bg0, 0.45) },
+		{ "DELETED_LINES_COLOR", blend(p.ember, p.bg0, 0.45) },
+		{ "WHITESPACES_MODIFIED_LINES_COLOR", blend(p.sky, p.bg0, 0.6) },
+		{ "BORDER_LINES_COLOR", p.ember },
+		{ "FILESTATUS_ADDED", p.field },
+		{ "FILESTATUS_COPIED", p.field },
+		{ "FILESTATUS_MODIFIED", p.sky },
+		{ "FILESTATUS_DELETED", p.ember },
+		{ "FILESTATUS_IDEA_FILESTATUS_IGNORED", p.fg2 },
+		{ "FILESTATUS_UNKNOWN", p.field },
+		{ "FILESTATUS_MERGED_WITH_CONFLICTS", p.ember },
+	}
+
+	local attrs = {
+		{ "TEXT", { fg = p.fg0, bg = p.bg0 } },
+
+		-- identifiers
+		{ "DEFAULT_IDENTIFIER", { fg = p.fg0 } },
+		{ "DEFAULT_LOCAL_VARIABLE", { fg = p.fg0 } },
+		{ "DEFAULT_PARAMETER", { fg = p.fg0 } },
+		{ "DEFAULT_REASSIGNED_LOCAL_VARIABLE", { fg = p.fg0 } },
+		{ "DEFAULT_REASSIGNED_PARAMETER", { fg = p.fg0 } },
+		{ "DEFAULT_INSTANCE_FIELD", { fg = p.fg0 } },
+		{ "DEFAULT_STATIC_FIELD", { fg = p.fg0, font = ITALIC } },
+		{ "DEFAULT_GLOBAL_VARIABLE", { fg = p.fg0, font = ITALIC } },
+
+		-- keywords and operators
+		{ "DEFAULT_KEYWORD", { fg = p.cloud } },
+		{ "DEFAULT_OPERATION_SIGN", { fg = p.fg1 } },
+		{ "DEFAULT_BRACES", { fg = p.fg1 } },
+		{ "DEFAULT_BRACKETS", { fg = p.fg1 } },
+		{ "DEFAULT_PARENTHS", { fg = p.fg1 } },
+		{ "DEFAULT_COMMA", { fg = p.fg1 } },
+		{ "DEFAULT_SEMICOLON", { fg = p.fg1 } },
+		{ "DEFAULT_DOT", { fg = p.fg1 } },
+		{ "DEFAULT_LABEL", { fg = p.cloud } },
+		{ "DEFAULT_METADATA", { fg = p.cloud } },
+
+		-- literals
+		{ "DEFAULT_STRING", { fg = p.field } },
+		{ "DEFAULT_VALID_STRING_ESCAPE", { fg = p.afterglow } },
+		{ "DEFAULT_INVALID_STRING_ESCAPE", { fg = p.ember, bg = blend(p.ember, p.bg0, a) } },
+		{ "DEFAULT_NUMBER", { fg = p.afterglow } },
+		{ "DEFAULT_CONSTANT", { fg = p.afterglow } },
+		{ "DEFAULT_PREDEFINED_SYMBOL", { fg = p.afterglow } },
+
+		-- comments
+		{ "DEFAULT_LINE_COMMENT", { fg = p.comment, font = ITALIC } },
+		{ "DEFAULT_BLOCK_COMMENT", { fg = p.comment, font = ITALIC } },
+		{ "DEFAULT_DOC_COMMENT", { fg = p.comment, font = ITALIC } },
+		{ "DEFAULT_DOC_COMMENT_TAG", { fg = p.comment, font = BOLD } },
+		{ "DEFAULT_DOC_COMMENT_TAG_VALUE", { fg = p.sky } },
+		{ "DEFAULT_DOC_MARKUP", { fg = p.comment, bg = p.bg1 } },
+
+		-- functions and types
+		{ "DEFAULT_FUNCTION_DECLARATION", { fg = p.sun } },
+		{ "DEFAULT_FUNCTION_CALL", { fg = p.sun } },
+		{ "DEFAULT_INSTANCE_METHOD", { fg = p.sun } },
+		{ "DEFAULT_STATIC_METHOD", { fg = p.sun, font = ITALIC } },
+		{ "DEFAULT_CLASS_NAME", { fg = p.sky } },
+		{ "DEFAULT_CLASS_REFERENCE", { fg = p.sky } },
+		{ "DEFAULT_INTERFACE_NAME", { fg = p.sky } },
+
+		-- markup
+		{ "DEFAULT_TAG", { fg = p.sky } },
+		{ "DEFAULT_ATTRIBUTE", { fg = p.fg0 } },
+		{ "DEFAULT_ENTITY", { fg = p.afterglow } },
+		{ "DEFAULT_TEMPLATE_LANGUAGE_COLOR", { bg = p.bg1 } },
+
+		-- inspections
+		{ "ERRORS_ATTRIBUTES", { effect = p.ember, effect_type = WAVE, stripe = p.ember } },
+		{ "WARNING_ATTRIBUTES", { effect = p.sun, effect_type = WAVE, stripe = p.sun } },
+		{ "WEAK_WARNING_ATTRIBUTES", { effect = p.comment, effect_type = WAVE, stripe = p.comment } },
+		{ "INFO_ATTRIBUTES", { effect = p.sky, effect_type = WAVE, stripe = p.sky } },
+		{ "TYPO", { effect = p.comment, effect_type = WAVE } },
+		{ "DEPRECATED_ATTRIBUTES", { effect = p.fg2, effect_type = STRIKEOUT } },
+		{ "MARKED_FOR_REMOVAL_ATTRIBUTES", { effect = p.ember, effect_type = STRIKEOUT } },
+		{ "NOT_USED_ELEMENT_ATTRIBUTES", { fg = p.fg2 } },
+		{ "BAD_CHARACTER", { fg = p.ember, effect = p.ember, effect_type = WAVE } },
+		{ "TODO_DEFAULT_ATTRIBUTES", { fg = p.sun, font = BOLD } },
+
+		-- editor affordances
+		{ "MATCHED_BRACE_ATTRIBUTES", { fg = p.sun, font = BOLD } },
+		{ "UNMATCHED_BRACE_ATTRIBUTES", { fg = p.ember, bg = blend(p.ember, p.bg0, a) } },
+		{ "IDENTIFIER_UNDER_CARET_ATTRIBUTES", { bg = blend(p.cloud, p.bg0, a) } },
+		{ "WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES", { bg = blend(p.sun, p.bg0, a) } },
+		{ "TEXT_SEARCH_RESULT_ATTRIBUTES", { bg = blend(p.sun, p.bg0, 0.35) } },
+		{ "SEARCH_RESULT_ATTRIBUTES", { bg = blend(p.sun, p.bg0, 0.35) } },
+		{ "WRITE_SEARCH_RESULT_ATTRIBUTES", { bg = blend(p.afterglow, p.bg0, 0.35) } },
+		{ "FOLDED_TEXT_ATTRIBUTES", { fg = p.comment, bg = p.bg2 } },
+		{ "INLINE_PARAMETER_HINT", { fg = p.fg2, bg = p.bg2 } },
+		{ "INLINE_PARAMETER_HINT_CURRENT", { fg = p.fg0, bg = p.bg3 } },
+		{ "INLINE_PARAMETER_HINT_HIGHLIGHTED", { fg = p.fg0, bg = p.bg3 } },
+		{ "HYPERLINK_ATTRIBUTES", { fg = p.sky, effect = p.sky, effect_type = UNDERSCORE } },
+		{ "FOLLOWED_HYPERLINK_ATTRIBUTES", { fg = p.cloud, effect = p.cloud, effect_type = UNDERSCORE } },
+		{ "BREAKPOINT_ATTRIBUTES", { bg = blend(p.ember, p.bg0, 0.25) } },
+		{ "EXECUTIONPOINT_ATTRIBUTES", { bg = blend(p.sun, p.bg0, 0.25) } },
+
+		-- diff
+		{ "DIFF_INSERTED", { bg = blend(p.field, p.bg0, a) } },
+		{ "DIFF_MODIFIED", { bg = blend(p.sky, p.bg0, a) } },
+		{ "DIFF_DELETED", { bg = blend(p.ember, p.bg0, a) } },
+		{ "DIFF_CONFLICT", { bg = blend(p.afterglow, p.bg0, a) } },
+
+		-- run/debug logs
+		{ "LOG_ERROR_OUTPUT", { fg = p.ember } },
+		{ "LOG_WARNING_OUTPUT", { fg = p.sun } },
+		{ "LOG_INFO_OUTPUT", { fg = p.fg0 } },
+		{ "LOG_DEBUG_OUTPUT", { fg = p.comment } },
+		{ "LOG_VERBOSE_OUTPUT", { fg = p.comment } },
+		{ "LOG_EXPIRED_ENTRY", { fg = p.fg2 } },
+
+		-- console
+		{ "CONSOLE_NORMAL_OUTPUT", { fg = p.fg0 } },
+		{ "CONSOLE_SYSTEM_OUTPUT", { fg = p.fg1 } },
+		{ "CONSOLE_ERROR_OUTPUT", { fg = p.ember } },
+		{ "CONSOLE_USER_INPUT", { fg = p.field } },
+		{ "CONSOLE_BLACK_OUTPUT", { fg = dark and p.bg2 or p.fg0 } },
+		{ "CONSOLE_RED_OUTPUT", { fg = p.ember } },
+		{ "CONSOLE_GREEN_OUTPUT", { fg = p.field } },
+		{ "CONSOLE_YELLOW_OUTPUT", { fg = p.sun } },
+		{ "CONSOLE_BLUE_OUTPUT", { fg = p.cloud } },
+		{ "CONSOLE_MAGENTA_OUTPUT", { fg = p.afterglow } },
+		{ "CONSOLE_CYAN_OUTPUT", { fg = p.sky } },
+		{ "CONSOLE_GRAY_OUTPUT", { fg = dark and p.fg1 or p.bg3 } },
+		{ "CONSOLE_DARKGRAY_OUTPUT", { fg = dark and p.fg2 or p.fg1 } },
+		{ "CONSOLE_RED_BRIGHT_OUTPUT", { fg = p.ember } },
+		{ "CONSOLE_GREEN_BRIGHT_OUTPUT", { fg = p.field } },
+		{ "CONSOLE_YELLOW_BRIGHT_OUTPUT", { fg = p.sun } },
+		{ "CONSOLE_BLUE_BRIGHT_OUTPUT", { fg = p.cloud } },
+		{ "CONSOLE_MAGENTA_BRIGHT_OUTPUT", { fg = p.afterglow } },
+		{ "CONSOLE_CYAN_BRIGHT_OUTPUT", { fg = p.sky } },
+		{ "CONSOLE_WHITE_OUTPUT", { fg = dark and p.fg0 or p.bg0 } },
+	}
+
+	local out = {
+		"<!-- lectio " .. mode .. " — generated by scripts/extras.lua, do not edit -->",
+		('<scheme name="Lectio %s" version="142" parent_scheme="%s">'):format(
+			dark and "Dark" or "Light",
+			dark and "Darcula" or "Default"
+		),
+		'  <option name="LINE_SPACING" value="1.2" />',
+		"  <colors>",
+	}
+	for _, kv in ipairs(colors) do
+		out[#out + 1] = ('    <option name="%s" value="%s" />'):format(kv[1], h(kv[2]))
+	end
+	out[#out + 1] = "  </colors>"
+	out[#out + 1] = "  <attributes>"
+	for _, kv in ipairs(attrs) do
+		local s = kv[2]
+		out[#out + 1] = ('    <option name="%s">'):format(kv[1])
+		out[#out + 1] = "      <value>"
+		if s.fg then
+			out[#out + 1] = ('        <option name="FOREGROUND" value="%s" />'):format(h(s.fg))
+		end
+		if s.bg then
+			out[#out + 1] = ('        <option name="BACKGROUND" value="%s" />'):format(h(s.bg))
+		end
+		if s.effect then
+			out[#out + 1] = ('        <option name="EFFECT_COLOR" value="%s" />'):format(h(s.effect))
+			out[#out + 1] = ('        <option name="EFFECT_TYPE" value="%d" />'):format(s.effect_type or UNDERSCORE)
+		end
+		if s.stripe then
+			out[#out + 1] = ('        <option name="ERROR_STRIPE_COLOR" value="%s" />'):format(h(s.stripe))
+		end
+		if s.font then
+			out[#out + 1] = ('        <option name="FONT_TYPE" value="%d" />'):format(s.font)
+		end
+		out[#out + 1] = "      </value>"
+		out[#out + 1] = "    </option>"
+	end
+	out[#out + 1] = "  </attributes>"
+	out[#out + 1] = "</scheme>"
+	return table.concat(out, "\n") .. "\n"
+end
+
+-- ————— jetbrains UI theme (.theme.json, needs the plugin wrapper) —————
+-- Values are names into the "colors" block, so the JSON stays readable.
+local function jetbrains_ui(mode)
+	local p = palette[mode]
+	local dark = mode == "dark"
+
+	local colors = {
+		bg0 = p.bg0,
+		bg1 = p.bg1,
+		bg2 = p.bg2,
+		bg3 = p.bg3,
+		fg0 = p.fg0,
+		fg1 = p.fg1,
+		fg2 = p.fg2,
+		comment = p.comment,
+		sun = p.sun,
+		afterglow = p.afterglow,
+		sky = p.sky,
+		cloud = p.cloud,
+		field = p.field,
+		ember = p.ember,
+		onAccent = p.bg0,
+		selection = blend(p.cloud, p.bg0, dark and 0.30 or 0.25),
+		sunDim = blend(p.sun, p.bg0, 0.35),
+		fieldDim = blend(p.field, p.bg0, 0.30),
+		emberDim = blend(p.ember, p.bg0, 0.30),
+		skyDim = blend(p.sky, p.bg0, 0.30),
+	}
+
+	local ui = {
+		["*"] = {
+			background = "bg1",
+			foreground = "fg0",
+			infoForeground = "comment",
+			selectionBackground = "bg3",
+			selectionForeground = "fg0",
+			selectionInactiveBackground = "bg2",
+			selectionBackgroundInactive = "bg2",
+			selectionForegroundInactive = "fg0",
+			inactiveBackground = "bg1",
+			disabledBackground = "bg1",
+			disabledForeground = "fg2",
+			disabledText = "fg2",
+			acceleratorForeground = "sun",
+			acceleratorSelectionForeground = "fg0",
+			borderColor = "bg3",
+			disabledBorderColor = "bg3",
+			focusColor = "sun",
+			focusedBorderColor = "sun",
+			separatorColor = "bg3",
+			hoverBackground = "bg2",
+			lightSelectionBackground = "bg2",
+			errorForeground = "ember",
+			modifiedItemForeground = "sky",
+		},
+		Button = {
+			startBackground = "bg2",
+			endBackground = "bg2",
+			startBorderColor = "bg3",
+			endBorderColor = "bg3",
+			foreground = "fg0",
+			focusedBorderColor = "sun",
+			["default.startBackground"] = "sun",
+			["default.endBackground"] = "sun",
+			["default.startBorderColor"] = "sun",
+			["default.endBorderColor"] = "sun",
+			["default.foreground"] = "onAccent",
+			["default.focusColor"] = "sunDim",
+			["default.focusedBorderColor"] = "sun",
+		},
+		CheckBox = { background = "bg1", foreground = "fg0" },
+		ComboBox = {
+			background = "bg2",
+			foreground = "fg0",
+			nonEditableBackground = "bg2",
+			["ArrowButton.background"] = "bg2",
+			["ArrowButton.nonEditableBackground"] = "bg2",
+			["ArrowButton.iconColor"] = "fg1",
+			["ArrowButton.disabledIconColor"] = "fg2",
+			["selectionBackground"] = "bg3",
+			["selectionForeground"] = "fg0",
+		},
+		ComboPopup = { border = "bg3" },
+		CompletionPopup = {
+			background = "bg2",
+			foreground = "fg0",
+			selectionBackground = "bg3",
+			selectionInactiveBackground = "bg2",
+			matchForeground = "sun",
+			matchSelectionForeground = "sun",
+		},
+		Component = {
+			focusedBorderColor = "sun",
+			borderColor = "bg3",
+			disabledBorderColor = "bg3",
+			errorFocusColor = "ember",
+			inactiveErrorFocusColor = "emberDim",
+			warningFocusColor = "sun",
+			inactiveWarningFocusColor = "sunDim",
+			iconColor = "fg1",
+			hoverIconColor = "fg0",
+			infoForeground = "comment",
+		},
+		Editor = { background = "bg0", foreground = "fg0", shortcutForeground = "sun" },
+		EditorTabs = {
+			background = "bg1",
+			underlinedTabBackground = "bg0",
+			underlinedTabForeground = "fg0",
+			underlineColor = "sun",
+			inactiveUnderlineColor = "fg2",
+			hoverBackground = "bg2",
+			borderColor = "bg3",
+			inactiveColoredFileBackground = "bg1",
+		},
+		Link = {
+			activeForeground = "sky",
+			hoverForeground = "sky",
+			pressedForeground = "cloud",
+			visitedForeground = "cloud",
+			secondaryForeground = "comment",
+		},
+		List = {
+			background = "bg1",
+			foreground = "fg0",
+			selectionBackground = "bg3",
+			selectionForeground = "fg0",
+			selectionInactiveBackground = "bg2",
+			hoverBackground = "bg2",
+		},
+		MainToolbar = {
+			background = "bg1",
+			inactiveBackground = "bg1",
+			["Dropdown.hoverBackground"] = "bg2",
+			["Dropdown.pressedBackground"] = "bg3",
+			["Icon.hoverBackground"] = "bg2",
+			["Icon.pressedBackground"] = "bg3",
+		},
+		MemoryIndicator = { allocatedBackground = "bg2", usedBackground = "cloud" },
+		Menu = { background = "bg1", foreground = "fg0", borderColor = "bg3", separatorColor = "bg3" },
+		MenuItem = {
+			background = "bg1",
+			foreground = "fg0",
+			selectionBackground = "bg3",
+			selectionForeground = "fg0",
+			acceleratorForeground = "comment",
+			disabledForeground = "fg2",
+		},
+		NavBar = { borderColor = "bg3" },
+		Notification = {
+			background = "bg2",
+			foreground = "fg0",
+			borderColor = "bg3",
+			errorBackground = "emberDim",
+			errorBorderColor = "ember",
+			errorForeground = "fg0",
+			["ToolWindow.informativeBackground"] = "bg2",
+			["ToolWindow.informativeBorderColor"] = "sky",
+			["ToolWindow.warningBackground"] = "sunDim",
+			["ToolWindow.warningBorderColor"] = "sun",
+			["ToolWindow.errorBackground"] = "emberDim",
+			["ToolWindow.errorBorderColor"] = "ember",
+		},
+		Panel = { background = "bg1", foreground = "fg0" },
+		Plugins = {
+			background = "bg1",
+			lightSelectionBackground = "bg2",
+			["SectionHeader.background"] = "bg1",
+			["SectionHeader.foreground"] = "fg1",
+			["Button.installBackground"] = "bg1",
+			["Button.installBorderColor"] = "field",
+			["Button.installForeground"] = "field",
+			["Button.installFillBackground"] = "field",
+			["Button.installFillForeground"] = "onAccent",
+			["Button.updateBackground"] = "sun",
+			["Button.updateForeground"] = "onAccent",
+			["Tab.selectedBackground"] = "bg3",
+			["Tab.selectedForeground"] = "fg0",
+			["Tab.hoverBackground"] = "bg2",
+		},
+		Popup = {
+			background = "bg1",
+			borderColor = "bg3",
+			separatorColor = "bg3",
+			separatorForeground = "comment",
+			["Header.activeBackground"] = "bg2",
+			["Header.inactiveBackground"] = "bg1",
+			["Toolbar.background"] = "bg1",
+			["Toolbar.borderColor"] = "bg3",
+			["Advertiser.background"] = "bg1",
+			["Advertiser.foreground"] = "comment",
+			["Advertiser.borderColor"] = "bg3",
+		},
+		PopupMenu = { background = "bg1", foreground = "fg0", borderColor = "bg3" },
+		ProgressBar = {
+			background = "bg2",
+			trackColor = "bg2",
+			progressColor = "sun",
+			indeterminateStartColor = "sun",
+			indeterminateEndColor = "afterglow",
+			passedColor = "field",
+			failedColor = "ember",
+			passedEndColor = "field",
+			failedEndColor = "ember",
+		},
+		RadioButton = { background = "bg1", foreground = "fg0" },
+		ScrollBar = {
+			track = "bg1",
+			thumb = "bg3",
+			hoverThumbColor = "fg2",
+			["Transparent.thumbColor"] = "bg3",
+			["Transparent.hoverThumbColor"] = "fg2",
+			["Mac.thumbColor"] = "bg3",
+			["Mac.hoverThumbColor"] = "fg2",
+			["Mac.Transparent.thumbColor"] = "bg3",
+			["Mac.Transparent.hoverThumbColor"] = "fg2",
+		},
+		SearchEverywhere = {
+			["SearchField.background"] = "bg2",
+			["SearchField.borderColor"] = "bg3",
+			["SearchField.infoForeground"] = "comment",
+			["Tab.selectedBackground"] = "bg3",
+			["Tab.selectedForeground"] = "fg0",
+			["List.separatorColor"] = "bg3",
+			["List.separatorForeground"] = "comment",
+			["Advertiser.background"] = "bg1",
+			["Advertiser.foreground"] = "comment",
+		},
+		SearchMatch = { startBackground = "sunDim", endBackground = "sunDim" },
+		Separator = { separatorColor = "bg3" },
+		StatusBar = { background = "bg1", borderColor = "bg3", hoverBackground = "bg2" },
+		TabbedPane = {
+			background = "bg1",
+			underlineColor = "sun",
+			disabledUnderlineColor = "fg2",
+			contentAreaColor = "bg3",
+			focusColor = "bg2",
+			hoverColor = "bg2",
+		},
+		Table = {
+			background = "bg1",
+			foreground = "fg0",
+			gridColor = "bg3",
+			stripeColor = "bg2",
+			selectionBackground = "bg3",
+			selectionForeground = "fg0",
+			selectionInactiveBackground = "bg2",
+			lightSelectionBackground = "bg2",
+			hoverBackground = "bg2",
+		},
+		TableHeader = { background = "bg1", foreground = "fg1", bottomSeparatorColor = "bg3" },
+		TextArea = {
+			background = "bg2",
+			foreground = "fg0",
+			caretForeground = "fg0",
+			selectionBackground = "selection",
+			selectionForeground = "fg0",
+		},
+		TextField = {
+			background = "bg2",
+			foreground = "fg0",
+			caretForeground = "fg0",
+			selectionBackground = "selection",
+			selectionForeground = "fg0",
+		},
+		PasswordField = { background = "bg2", foreground = "fg0", caretForeground = "fg0" },
+		FormattedTextField = { background = "bg2", foreground = "fg0", caretForeground = "fg0" },
+		TitlePane = { background = "bg1", inactiveBackground = "bg1", infoForeground = "comment" },
+		ToolBar = { background = "bg1", borderHandleColor = "bg3" },
+		ToolTip = {
+			background = "bg2",
+			foreground = "fg0",
+			borderColor = "bg3",
+			infoForeground = "comment",
+			shortcutForeground = "sun",
+			["Actions.background"] = "bg2",
+		},
+		ToolWindow = {
+			["Button.hoverBackground"] = "bg2",
+			["Button.selectedBackground"] = "bg3",
+			["Button.selectedForeground"] = "fg0",
+			["Header.background"] = "bg1",
+			["Header.inactiveBackground"] = "bg1",
+			["Header.borderColor"] = "bg3",
+			["HeaderTab.underlineColor"] = "sun",
+			["HeaderTab.inactiveUnderlineColor"] = "fg2",
+			["HeaderTab.selectedInactiveBackground"] = "bg2",
+			["HeaderTab.selectedBackground"] = "bg2",
+			["HeaderTab.hoverBackground"] = "bg2",
+			["HeaderTab.hoverInactiveBackground"] = "bg2",
+		},
+		Tree = {
+			background = "bg1",
+			foreground = "fg0",
+			selectionBackground = "bg3",
+			selectionForeground = "fg0",
+			selectionInactiveBackground = "bg2",
+			hoverBackground = "bg2",
+			hash = "bg3",
+			modifiedItemForeground = "sky",
+		},
+		ValidationTooltip = {
+			errorBackground = "emberDim",
+			errorBorderColor = "ember",
+			warningBackground = "sunDim",
+			warningBorderColor = "sun",
+		},
+		VersionControl = {
+			["FileHistory.Commit.selectedBranchBackground"] = "bg2",
+			["Log.Commit.currentBranchBackground"] = "bg2",
+			["Log.Commit.hoveredBackground"] = "bg2",
+			["Log.Commit.unmatchedForeground"] = "fg2",
+			["RefLabel.foreground"] = "fg0",
+			["RefLabel.backgroundBase"] = "bg2",
+			["GitLog.headIconColor"] = "sun",
+			["GitLog.localBranchIconColor"] = "field",
+			["GitLog.remoteBranchIconColor"] = "sky",
+			["GitLog.tagIconColor"] = "afterglow",
+			["GitLog.otherIconColor"] = "fg1",
+		},
+		WelcomeScreen = {
+			background = "bg0",
+			separatorColor = "bg3",
+			["Projects.background"] = "bg0",
+			["Projects.selectionBackground"] = "bg2",
+			["Projects.selectionInactiveBackground"] = "bg1",
+			["Projects.actions.background"] = "bg1",
+			["SidePanel.background"] = "bg1",
+		},
+	}
+
+	-- Icon recoloring. Dark themes read the ".Dark" keys, so emit both.
+	local base = {
+		["Actions.Red"] = p.ember,
+		["Actions.Yellow"] = p.sun,
+		["Actions.Green"] = p.field,
+		["Actions.Blue"] = p.cloud,
+		["Actions.Grey"] = p.fg1,
+		["Actions.GreyInline"] = p.fg2,
+		["Objects.Grey"] = p.fg2,
+		["Objects.RedStatus"] = p.ember,
+		["Objects.Red"] = p.ember,
+		["Objects.Pink"] = p.afterglow,
+		["Objects.Yellow"] = p.sun,
+		["Objects.YellowDark"] = blend(p.sun, p.bg0, 0.7),
+		["Objects.Green"] = p.field,
+		["Objects.Blue"] = p.sky,
+		["Objects.Purple"] = p.cloud,
+		["Objects.BlackText"] = p.bg0,
+		["Objects.GreenAndroid"] = p.field,
+		["Checkbox.Background.Default"] = p.bg2,
+		["Checkbox.Background.Disabled"] = p.bg1,
+		["Checkbox.Border.Default"] = p.bg3,
+		["Checkbox.Border.Disabled"] = p.bg3,
+		["Checkbox.Foreground.Selected"] = p.sun,
+		["Checkbox.Focus.Wide"] = p.sun,
+		["Checkbox.Focus.Thin.Default"] = p.sun,
+	}
+	local palette_icons = {}
+	for k, v in pairs(base) do
+		palette_icons[k] = v
+		palette_icons[k .. ".Dark"] = v
+	end
+
+	return enc({
+		name = "Lectio " .. (dark and "Dark" or "Light"),
+		author = "wesdoyle",
+		dark = dark,
+		editorScheme = ("/themes/lectio-%s.xml"):format(mode),
+		colors = colors,
+		ui = ui,
+		icons = { ColorPalette = palette_icons },
+	}) .. "\n"
+end
+
+local PLUGIN_RES = "extras/jetbrains/plugin/src/main/resources"
+
 for _, mode in ipairs({ "dark", "light" }) do
 	write("extras/ghostty/lectio-" .. mode, ghostty(mode))
 	write(("extras/vscode/lectio/themes/lectio-%s-color-theme.json"):format(mode), vscode(mode))
+
+	local scheme = jetbrains(mode)
+	-- standalone, for Import Scheme…
+	write(("extras/jetbrains/lectio-%s.icls"):format(mode), scheme)
+	-- and the same scheme inside the plugin, referenced by its .theme.json
+	write(("%s/themes/lectio-%s.xml"):format(PLUGIN_RES, mode), scheme)
+	write(("%s/themes/lectio-%s.theme.json"):format(PLUGIN_RES, mode), jetbrains_ui(mode))
 end
 
 write(

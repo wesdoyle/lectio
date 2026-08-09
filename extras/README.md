@@ -59,3 +59,24 @@ Restart VS Code, then pick **Lectio Dark** or **Lectio Light** via
   "workbench.preferredLightColorTheme": "Lectio Light"
 }
 ```
+
+## JetBrains IDEs
+
+### Plugin (recommended)
+
+Build the installable zip (needs a JDK):
+
+```sh
+nvim -l scripts/extras.lua
+./scripts/build-jetbrains-plugin.sh
+```
+
+Then in the IDE: Settings > Plugins > (three dot menu) > Install Plugin from Disk, pick
+`extras/jetbrains/build/lectio-0.1.0.zip`, and restart. Select the theme under
+Settings > Appearance & Behavior > Appearance > Theme → Lectio Dark (or Light).
+
+### Color scheme only
+
+Settings > Editor > Color Scheme > (three dot menu) > Import Scheme, pick
+`extras/jetbrains/lectio-dark.icls` (or `-light`), then select from the scheme dropdown.
+
