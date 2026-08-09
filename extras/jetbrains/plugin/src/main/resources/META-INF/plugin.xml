@@ -1,0 +1,23 @@
+<idea-plugin>
+  <id>dev.wesdoyle.lectio</id>
+  <name>Lectio</name>
+  <version>0.1.0</version>
+  <vendor url="https://github.com/wesdoyle/lectio">wesdoyle</vendor>
+
+  <description><![CDATA[
+    <p>A muted colorscheme with light and dark modes, inspired by a photo taken
+    during an evening walk. Amber is reserved as the single focal accent, like
+    the sun in the photograph; everything else stays quiet greens and slates.</p>
+    <p>Provides <b>Lectio Dark</b> and <b>Lectio Light</b> &mdash; each a full UI
+    theme with a matching editor color scheme.</p>
+  ]]></description>
+
+  <idea-version since-build="233"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="a4f1c2e0-lectio-dark" path="/themes/lectio-dark.theme.json"/>
+    <themeProvider id="a4f1c2e0-lectio-light" path="/themes/lectio-light.theme.json"/>
+  </extensions>
+</idea-plugin>

@@ -1,0 +1,437 @@
+{
+  "author": "wesdoyle",
+  "colors": {
+    "afterglow": "#a5522f",
+    "bg0": "#f6f1e7",
+    "bg1": "#eee8db",
+    "bg2": "#e5dfd0",
+    "bg3": "#d8d1bf",
+    "cloud": "#57697e",
+    "comment": "#6f7666",
+    "ember": "#b04b3c",
+    "emberDim": "#e1bfb4",
+    "fg0": "#3c443a",
+    "fg1": "#5c6457",
+    "fg2": "#a3a08e",
+    "field": "#54703c",
+    "fieldDim": "#c5cab4",
+    "onAccent": "#f6f1e7",
+    "selection": "#cecfcd",
+    "sky": "#3a6c8c",
+    "skyDim": "#bec9cc",
+    "sun": "#a06316",
+    "sunDim": "#d8bf9e"
+  },
+  "dark": false,
+  "editorScheme": "/themes/lectio-light.xml",
+  "icons": {
+    "ColorPalette": {
+      "Actions.Blue": "#57697e",
+      "Actions.Blue.Dark": "#57697e",
+      "Actions.Green": "#54703c",
+      "Actions.Green.Dark": "#54703c",
+      "Actions.Grey": "#5c6457",
+      "Actions.Grey.Dark": "#5c6457",
+      "Actions.GreyInline": "#a3a08e",
+      "Actions.GreyInline.Dark": "#a3a08e",
+      "Actions.Red": "#b04b3c",
+      "Actions.Red.Dark": "#b04b3c",
+      "Actions.Yellow": "#a06316",
+      "Actions.Yellow.Dark": "#a06316",
+      "Checkbox.Background.Default": "#e5dfd0",
+      "Checkbox.Background.Default.Dark": "#e5dfd0",
+      "Checkbox.Background.Disabled": "#eee8db",
+      "Checkbox.Background.Disabled.Dark": "#eee8db",
+      "Checkbox.Border.Default": "#d8d1bf",
+      "Checkbox.Border.Default.Dark": "#d8d1bf",
+      "Checkbox.Border.Disabled": "#d8d1bf",
+      "Checkbox.Border.Disabled.Dark": "#d8d1bf",
+      "Checkbox.Focus.Thin.Default": "#a06316",
+      "Checkbox.Focus.Thin.Default.Dark": "#a06316",
+      "Checkbox.Focus.Wide": "#a06316",
+      "Checkbox.Focus.Wide.Dark": "#a06316",
+      "Checkbox.Foreground.Selected": "#a06316",
+      "Checkbox.Foreground.Selected.Dark": "#a06316",
+      "Objects.BlackText": "#f6f1e7",
+      "Objects.BlackText.Dark": "#f6f1e7",
+      "Objects.Blue": "#3a6c8c",
+      "Objects.Blue.Dark": "#3a6c8c",
+      "Objects.Green": "#54703c",
+      "Objects.Green.Dark": "#54703c",
+      "Objects.GreenAndroid": "#54703c",
+      "Objects.GreenAndroid.Dark": "#54703c",
+      "Objects.Grey": "#a3a08e",
+      "Objects.Grey.Dark": "#a3a08e",
+      "Objects.Pink": "#a5522f",
+      "Objects.Pink.Dark": "#a5522f",
+      "Objects.Purple": "#57697e",
+      "Objects.Purple.Dark": "#57697e",
+      "Objects.Red": "#b04b3c",
+      "Objects.Red.Dark": "#b04b3c",
+      "Objects.RedStatus": "#b04b3c",
+      "Objects.RedStatus.Dark": "#b04b3c",
+      "Objects.Yellow": "#a06316",
+      "Objects.Yellow.Dark": "#a06316",
+      "Objects.YellowDark": "#ba8e55",
+      "Objects.YellowDark.Dark": "#ba8e55"
+    }
+  },
+  "name": "Lectio Light",
+  "ui": {
+    "*": {
+      "acceleratorForeground": "sun",
+      "acceleratorSelectionForeground": "fg0",
+      "background": "bg1",
+      "borderColor": "bg3",
+      "disabledBackground": "bg1",
+      "disabledBorderColor": "bg3",
+      "disabledForeground": "fg2",
+      "disabledText": "fg2",
+      "errorForeground": "ember",
+      "focusColor": "sun",
+      "focusedBorderColor": "sun",
+      "foreground": "fg0",
+      "hoverBackground": "bg2",
+      "inactiveBackground": "bg1",
+      "infoForeground": "comment",
+      "lightSelectionBackground": "bg2",
+      "modifiedItemForeground": "sky",
+      "selectionBackground": "bg3",
+      "selectionBackgroundInactive": "bg2",
+      "selectionForeground": "fg0",
+      "selectionForegroundInactive": "fg0",
+      "selectionInactiveBackground": "bg2",
+      "separatorColor": "bg3"
+    },
+    "Button": {
+      "default.endBackground": "sun",
+      "default.endBorderColor": "sun",
+      "default.focusColor": "sunDim",
+      "default.focusedBorderColor": "sun",
+      "default.foreground": "onAccent",
+      "default.startBackground": "sun",
+      "default.startBorderColor": "sun",
+      "endBackground": "bg2",
+      "endBorderColor": "bg3",
+      "focusedBorderColor": "sun",
+      "foreground": "fg0",
+      "startBackground": "bg2",
+      "startBorderColor": "bg3"
+    },
+    "CheckBox": {
+      "background": "bg1",
+      "foreground": "fg0"
+    },
+    "ComboBox": {
+      "ArrowButton.background": "bg2",
+      "ArrowButton.disabledIconColor": "fg2",
+      "ArrowButton.iconColor": "fg1",
+      "ArrowButton.nonEditableBackground": "bg2",
+      "background": "bg2",
+      "foreground": "fg0",
+      "nonEditableBackground": "bg2",
+      "selectionBackground": "bg3",
+      "selectionForeground": "fg0"
+    },
+    "ComboPopup": {
+      "border": "bg3"
+    },
+    "CompletionPopup": {
+      "background": "bg2",
+      "foreground": "fg0",
+      "matchForeground": "sun",
+      "matchSelectionForeground": "sun",
+      "selectionBackground": "bg3",
+      "selectionInactiveBackground": "bg2"
+    },
+    "Component": {
+      "borderColor": "bg3",
+      "disabledBorderColor": "bg3",
+      "errorFocusColor": "ember",
+      "focusedBorderColor": "sun",
+      "hoverIconColor": "fg0",
+      "iconColor": "fg1",
+      "inactiveErrorFocusColor": "emberDim",
+      "inactiveWarningFocusColor": "sunDim",
+      "infoForeground": "comment",
+      "warningFocusColor": "sun"
+    },
+    "Editor": {
+      "background": "bg0",
+      "foreground": "fg0",
+      "shortcutForeground": "sun"
+    },
+    "EditorTabs": {
+      "background": "bg1",
+      "borderColor": "bg3",
+      "hoverBackground": "bg2",
+      "inactiveColoredFileBackground": "bg1",
+      "inactiveUnderlineColor": "fg2",
+      "underlineColor": "sun",
+      "underlinedTabBackground": "bg0",
+      "underlinedTabForeground": "fg0"
+    },
+    "FormattedTextField": {
+      "background": "bg2",
+      "caretForeground": "fg0",
+      "foreground": "fg0"
+    },
+    "Link": {
+      "activeForeground": "sky",
+      "hoverForeground": "sky",
+      "pressedForeground": "cloud",
+      "secondaryForeground": "comment",
+      "visitedForeground": "cloud"
+    },
+    "List": {
+      "background": "bg1",
+      "foreground": "fg0",
+      "hoverBackground": "bg2",
+      "selectionBackground": "bg3",
+      "selectionForeground": "fg0",
+      "selectionInactiveBackground": "bg2"
+    },
+    "MainToolbar": {
+      "Dropdown.hoverBackground": "bg2",
+      "Dropdown.pressedBackground": "bg3",
+      "Icon.hoverBackground": "bg2",
+      "Icon.pressedBackground": "bg3",
+      "background": "bg1",
+      "inactiveBackground": "bg1"
+    },
+    "MemoryIndicator": {
+      "allocatedBackground": "bg2",
+      "usedBackground": "cloud"
+    },
+    "Menu": {
+      "background": "bg1",
+      "borderColor": "bg3",
+      "foreground": "fg0",
+      "separatorColor": "bg3"
+    },
+    "MenuItem": {
+      "acceleratorForeground": "comment",
+      "background": "bg1",
+      "disabledForeground": "fg2",
+      "foreground": "fg0",
+      "selectionBackground": "bg3",
+      "selectionForeground": "fg0"
+    },
+    "NavBar": {
+      "borderColor": "bg3"
+    },
+    "Notification": {
+      "ToolWindow.errorBackground": "emberDim",
+      "ToolWindow.errorBorderColor": "ember",
+      "ToolWindow.informativeBackground": "bg2",
+      "ToolWindow.informativeBorderColor": "sky",
+      "ToolWindow.warningBackground": "sunDim",
+      "ToolWindow.warningBorderColor": "sun",
+      "background": "bg2",
+      "borderColor": "bg3",
+      "errorBackground": "emberDim",
+      "errorBorderColor": "ember",
+      "errorForeground": "fg0",
+      "foreground": "fg0"
+    },
+    "Panel": {
+      "background": "bg1",
+      "foreground": "fg0"
+    },
+    "PasswordField": {
+      "background": "bg2",
+      "caretForeground": "fg0",
+      "foreground": "fg0"
+    },
+    "Plugins": {
+      "Button.installBackground": "bg1",
+      "Button.installBorderColor": "field",
+      "Button.installFillBackground": "field",
+      "Button.installFillForeground": "onAccent",
+      "Button.installForeground": "field",
+      "Button.updateBackground": "sun",
+      "Button.updateForeground": "onAccent",
+      "SectionHeader.background": "bg1",
+      "SectionHeader.foreground": "fg1",
+      "Tab.hoverBackground": "bg2",
+      "Tab.selectedBackground": "bg3",
+      "Tab.selectedForeground": "fg0",
+      "background": "bg1",
+      "lightSelectionBackground": "bg2"
+    },
+    "Popup": {
+      "Advertiser.background": "bg1",
+      "Advertiser.borderColor": "bg3",
+      "Advertiser.foreground": "comment",
+      "Header.activeBackground": "bg2",
+      "Header.inactiveBackground": "bg1",
+      "Toolbar.background": "bg1",
+      "Toolbar.borderColor": "bg3",
+      "background": "bg1",
+      "borderColor": "bg3",
+      "separatorColor": "bg3",
+      "separatorForeground": "comment"
+    },
+    "PopupMenu": {
+      "background": "bg1",
+      "borderColor": "bg3",
+      "foreground": "fg0"
+    },
+    "ProgressBar": {
+      "background": "bg2",
+      "failedColor": "ember",
+      "failedEndColor": "ember",
+      "indeterminateEndColor": "afterglow",
+      "indeterminateStartColor": "sun",
+      "passedColor": "field",
+      "passedEndColor": "field",
+      "progressColor": "sun",
+      "trackColor": "bg2"
+    },
+    "RadioButton": {
+      "background": "bg1",
+      "foreground": "fg0"
+    },
+    "ScrollBar": {
+      "Mac.Transparent.hoverThumbColor": "fg2",
+      "Mac.Transparent.thumbColor": "bg3",
+      "Mac.hoverThumbColor": "fg2",
+      "Mac.thumbColor": "bg3",
+      "Transparent.hoverThumbColor": "fg2",
+      "Transparent.thumbColor": "bg3",
+      "hoverThumbColor": "fg2",
+      "thumb": "bg3",
+      "track": "bg1"
+    },
+    "SearchEverywhere": {
+      "Advertiser.background": "bg1",
+      "Advertiser.foreground": "comment",
+      "List.separatorColor": "bg3",
+      "List.separatorForeground": "comment",
+      "SearchField.background": "bg2",
+      "SearchField.borderColor": "bg3",
+      "SearchField.infoForeground": "comment",
+      "Tab.selectedBackground": "bg3",
+      "Tab.selectedForeground": "fg0"
+    },
+    "SearchMatch": {
+      "endBackground": "sunDim",
+      "startBackground": "sunDim"
+    },
+    "Separator": {
+      "separatorColor": "bg3"
+    },
+    "StatusBar": {
+      "background": "bg1",
+      "borderColor": "bg3",
+      "hoverBackground": "bg2"
+    },
+    "TabbedPane": {
+      "background": "bg1",
+      "contentAreaColor": "bg3",
+      "disabledUnderlineColor": "fg2",
+      "focusColor": "bg2",
+      "hoverColor": "bg2",
+      "underlineColor": "sun"
+    },
+    "Table": {
+      "background": "bg1",
+      "foreground": "fg0",
+      "gridColor": "bg3",
+      "hoverBackground": "bg2",
+      "lightSelectionBackground": "bg2",
+      "selectionBackground": "bg3",
+      "selectionForeground": "fg0",
+      "selectionInactiveBackground": "bg2",
+      "stripeColor": "bg2"
+    },
+    "TableHeader": {
+      "background": "bg1",
+      "bottomSeparatorColor": "bg3",
+      "foreground": "fg1"
+    },
+    "TextArea": {
+      "background": "bg2",
+      "caretForeground": "fg0",
+      "foreground": "fg0",
+      "selectionBackground": "selection",
+      "selectionForeground": "fg0"
+    },
+    "TextField": {
+      "background": "bg2",
+      "caretForeground": "fg0",
+      "foreground": "fg0",
+      "selectionBackground": "selection",
+      "selectionForeground": "fg0"
+    },
+    "TitlePane": {
+      "background": "bg1",
+      "inactiveBackground": "bg1",
+      "infoForeground": "comment"
+    },
+    "ToolBar": {
+      "background": "bg1",
+      "borderHandleColor": "bg3"
+    },
+    "ToolTip": {
+      "Actions.background": "bg2",
+      "background": "bg2",
+      "borderColor": "bg3",
+      "foreground": "fg0",
+      "infoForeground": "comment",
+      "shortcutForeground": "sun"
+    },
+    "ToolWindow": {
+      "Button.hoverBackground": "bg2",
+      "Button.selectedBackground": "bg3",
+      "Button.selectedForeground": "fg0",
+      "Header.background": "bg1",
+      "Header.borderColor": "bg3",
+      "Header.inactiveBackground": "bg1",
+      "HeaderTab.hoverBackground": "bg2",
+      "HeaderTab.hoverInactiveBackground": "bg2",
+      "HeaderTab.inactiveUnderlineColor": "fg2",
+      "HeaderTab.selectedBackground": "bg2",
+      "HeaderTab.selectedInactiveBackground": "bg2",
+      "HeaderTab.underlineColor": "sun"
+    },
+    "Tree": {
+      "background": "bg1",
+      "foreground": "fg0",
+      "hash": "bg3",
+      "hoverBackground": "bg2",
+      "modifiedItemForeground": "sky",
+      "selectionBackground": "bg3",
+      "selectionForeground": "fg0",
+      "selectionInactiveBackground": "bg2"
+    },
+    "ValidationTooltip": {
+      "errorBackground": "emberDim",
+      "errorBorderColor": "ember",
+      "warningBackground": "sunDim",
+      "warningBorderColor": "sun"
+    },
+    "VersionControl": {
+      "FileHistory.Commit.selectedBranchBackground": "bg2",
+      "GitLog.headIconColor": "sun",
+      "GitLog.localBranchIconColor": "field",
+      "GitLog.otherIconColor": "fg1",
+      "GitLog.remoteBranchIconColor": "sky",
+      "GitLog.tagIconColor": "afterglow",
+      "Log.Commit.currentBranchBackground": "bg2",
+      "Log.Commit.hoveredBackground": "bg2",
+      "Log.Commit.unmatchedForeground": "fg2",
+      "RefLabel.backgroundBase": "bg2",
+      "RefLabel.foreground": "fg0"
+    },
+    "WelcomeScreen": {
+      "Projects.actions.background": "bg1",
+      "Projects.background": "bg0",
+      "Projects.selectionBackground": "bg2",
+      "Projects.selectionInactiveBackground": "bg1",
+      "SidePanel.background": "bg1",
+      "background": "bg0",
+      "separatorColor": "bg3"
+    }
+  }
+}
