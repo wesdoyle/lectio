@@ -1,0 +1,15 @@
+diff --git a/lua/reading.lua b/lua/reading.lua
+index 3f9c2b1..8a41d07 100644
+--- a/lua/reading.lua
++++ b/lua/reading.lua
+@@ -1,7 +1,8 @@
+ local M = {}
+
+-function M.pages_left(book)
+-  return book.pages - book.read
++function M.pages_left(book, bookmark)
++  bookmark = bookmark or book.read
++  return math.max(0, book.pages - bookmark)
+ end
+
+ return M
