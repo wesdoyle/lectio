@@ -1,0 +1,24 @@
+{
+  "name": "lectio-theme",
+  "displayName": "Lectio",
+  "description": "A muted colorscheme with light and dark modes, drawn from a photo taken during an evening walk.",
+  "version": "0.1.0",
+  "publisher": "wesdoyle",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Lectio Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lectio-dark-color-theme.json"
+      },
+      {
+        "label": "Lectio Light",
+        "uiTheme": "vs",
+        "path": "./themes/lectio-light-color-theme.json"
+      }
+    ]
+  }
+}
