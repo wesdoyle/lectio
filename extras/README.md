@@ -6,6 +6,23 @@ Ports of the lectio palette for other tools, generated from `lua/lectio/palette.
 nvim -l scripts/extras.lua
 ```
 
+## Zellij
+
+Copy the theme file into Zellij's theme directory:
+
+```sh
+mkdir -p ~/.config/zellij/themes
+cp extras/zellij/lectio.kdl ~/.config/zellij/themes/
+```
+
+In `~/.config/zellij/config.kdl`:
+
+```kdl
+theme "lectio-dark"
+```
+
+(or `"lectio-light"`). New sessions pick it up immediately; running sessions after detach/reattach.
+
 ## Ghostty
 
 Copy the theme files into Ghostty's theme directory and reference them in your config:
