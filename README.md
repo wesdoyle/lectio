@@ -2,7 +2,7 @@
 
 A muted Neovim colorscheme with light and dark modes, inspired by a photo taken during an evening walk.
 
-<img src="lectio.png" width="183" alt="the sun setting behind clouds"> <img src="lectio-editor.png" width="410" alt="nvim using lectio colorscheme"> <img src="lectio-editor-light.png" width="410" alt="nvim using lectio colorscheme">
+<img src="lectio.png" width="260" alt="the sun setting behind clouds"> <img src="lectio-editor.png" width="584" alt="nvim using lectio colorscheme"> <img src="lectio-editor-light.png" width="584" alt="nvim using lectio colorscheme">
 
 
 
