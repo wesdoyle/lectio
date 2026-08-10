@@ -1,10 +1,15 @@
 # lectio extras
 
-Ports of the lectio palette for other tools, generated from `lua/lectio/palette.lua`:
+Ports of the lectio palette for tools other than Neovim. 
+Clone the repo and copy the one you want into place. 
+The JetBrains plugin requires a JDK to build.
 
-```sh
-nvim -l scripts/extras.lua
-```
+- [Zellij](#zellij) — `zellij/lectio.kdl`
+- [Ghostty](#ghostty) — `ghostty/lectio-dark`, `ghostty/lectio-light`
+- [VS Code](#vs-code) — `vscode/lectio/`
+- [JetBrains IDEs](#jetbrains-ides) — `jetbrains/`
+
+All paths below are relative to the repo root.
 
 ## Zellij
 
@@ -64,10 +69,9 @@ Restart VS Code, then pick **Lectio Dark** or **Lectio Light** via
 
 ### Plugin (recommended)
 
-Build the installable zip (needs a JDK):
+Package the committed theme resources into an installable zip (needs a JDK, for `jar`):
 
 ```sh
-nvim -l scripts/extras.lua
 ./scripts/build-jetbrains-plugin.sh
 ```
 
@@ -79,4 +83,13 @@ Settings > Appearance & Behavior > Appearance > Theme → Lectio Dark (or Light)
 
 Settings > Editor > Color Scheme > (three dot menu) > Import Scheme, pick
 `extras/jetbrains/lectio-dark.icls` (or `-light`), then select from the scheme dropdown.
+
+## Regenerating
+
+Only needed if you change `lua/lectio/palette.lua`. Everything in this directory is
+generated from it, so edit the palette and re-run:
+
+```sh
+nvim -l scripts/extras.lua
+```
 

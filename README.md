@@ -2,7 +2,8 @@
 
 A muted colorscheme with light and dark modes, inspired by a photo taken during an evening walk.
 
-Originally designed for nvim and currently being ported to other contexts.
+Originally designed for nvim, with ports for [Ghostty, Zellij, VS Code, and JetBrains
+IDEs](extras/README.md).
 
 <img src="lectio.png" width="240" alt="the sun setting behind clouds">
 
@@ -84,6 +85,21 @@ overrides = function(p)
   }
 end
 ```
+## Other tools
+
+The same palette is generated for a handful of other tools and lives in
+[`extras/`](extras/README.md).
+
+| Tool | Install |
+|---|---|
+| [Zellij](extras/README.md#zellij) | `cp extras/zellij/lectio.kdl ~/.config/zellij/themes/` |
+| [Ghostty](extras/README.md#ghostty) | `cp extras/ghostty/lectio-* ~/.config/ghostty/themes/` |
+| [VS Code](extras/README.md#vs-code) | `cp -r extras/vscode/lectio ~/.vscode/extensions/lectio-theme` |
+| [JetBrains](extras/README.md#jetbrains-ides) | `./scripts/build-jetbrains-plugin.sh`, then install the zip from disk |
+
+Each still needs a line of config to select the theme — see
+[extras/README.md](extras/README.md).
+
 ## Development
 
 ```sh
