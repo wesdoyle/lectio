@@ -5,7 +5,9 @@ A muted colorscheme with light and dark modes, inspired by a photo taken during 
 Originally designed for nvim, with ports for [Ghostty, Zellij, VS Code, and JetBrains
 IDEs](extras/README.md).
 
-<img src="lectio.png" width="240" alt="the sun setting behind clouds">
+<img src="lectio.png" width="260" alt="the sun setting behind clouds"> <img src="lectio-editor.png" width="584" alt="nvim using lectio colorscheme"> <img src="lectio-editor-light.png" width="584" alt="nvim using lectio colorscheme">
+
+
 
 
 ## Palette
